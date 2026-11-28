@@ -40,17 +40,17 @@ const DashBoard = () => {
 
         <ProductCard
           name="Tomato"
-          price="40"
+          price="50"
         />
 
         <ProductCard
           name="Onion"
-          price="30"
+          price="70"
         />
 
         <ProductCard
           name="Potato"
-          price="25"
+          price="35"
         />
 
       </div>
