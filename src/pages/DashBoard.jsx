@@ -1,13 +1,8 @@
-import { useEffect } from "react";
 import ProductCard from "../components/ProductCard";
 import OrdersCounter from "../components/OrdersCounter";
 import SearchProduct from "../components/SearchProduct";
 
 const DashBoard = () => {
-
-  useEffect(() => {
-    console.log("AgriMart Dashboard Loaded");
-  }, []);
 
   return (
     <div className="flex-1 bg-gray-100 p-5">
@@ -39,18 +34,24 @@ const DashBoard = () => {
       <div className="grid md:grid-cols-3 gap-4 mb-6">
 
         <ProductCard
-          name="Tomato"
+          productName="Tomato"
+          category="Vegetable"
           price="50"
+          quantity="100"
         />
 
         <ProductCard
-          name="Onion"
+          productName="Onion"
+          category="Vegetable"
           price="70"
+          quantity="80"
         />
 
         <ProductCard
-          name="Potato"
+          productName="Potato"
+          category="Vegetable"
           price="35"
+          quantity="120"
         />
 
       </div>

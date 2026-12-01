@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -9,26 +9,38 @@ const Navbar = () => {
 
       <div className="space-x-4">
 
-        <Link
+        <NavLink
           to="/"
-          className="hover:bg-green-700 px-2 py-1 rounded"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-green-800 px-2 py-1 rounded"
+              : "hover:bg-green-700 px-2 py-1 rounded"
+          }
         >
           Home
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
           to="/products"
-          className="hover:bg-green-700 px-2 py-1 rounded"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-green-800 px-2 py-1 rounded"
+              : "hover:bg-green-700 px-2 py-1 rounded"
+          }
         >
           Products
-        </Link>
+        </NavLink>
 
-        <Link
+        <NavLink
           to="/login"
-          className="hover:bg-green-700 px-2 py-1 rounded"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-green-800 px-2 py-1 rounded"
+              : "hover:bg-green-700 px-2 py-1 rounded"
+          }
         >
           Login
-        </Link>
+        </NavLink>
 
       </div>
     </nav>

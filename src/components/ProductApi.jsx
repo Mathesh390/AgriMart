@@ -1,28 +1,5 @@
-import axios from "axios";
 import { useState } from "react";
-
-const allowedDomain =
-  "https://jsonplaceholder.typicode.com";
-
-const api = axios.create({
-  baseURL: allowedDomain,
-});
-
-api.interceptors.request.use((config) => {
-
-  const url = new URL(
-    config.url,
-    config.baseURL
-  );
-
-  if (url.origin !== allowedDomain) {
-    throw new Error(
-      "Request to unallowed domain"
-    );
-  }
-
-  return config;
-});
+import api from "../api/api";
 
 function ProductApi() {
 
