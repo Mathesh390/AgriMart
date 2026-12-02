@@ -1,30 +1,34 @@
-let products = [
-  {
-    id: 1,
-    productName: "Tomato",
-    category: "Vegetable",
-    price: 50,
-    quantity: 100,
-  },
-];
+import mongoose from "mongoose";
 
-const Product = {
-  getAll() {
-    return products;
+const productSchema = new mongoose.Schema({
+  productName: {
+    type: String,
+    required: true,
+    trim: true,
   },
 
-  add(product) {
-    const newProduct = {
-      id: products.length + 1,
-      productName: product.productName,
-      category: product.category,
-      price: product.price,
-      quantity: product.quantity,
-    };
-
-    products.push(newProduct);
-    return newProduct;
+  category: {
+    type: String,
+    required: true,
+    trim: true,
   },
-};
+
+  price: {
+    type: Number,
+    required: true,
+    min: 1,
+  },
+
+  quantity: {
+    type: Number,
+    required: true,
+    min: 1,
+  },
+});
+
+const Product = mongoose.model(
+  "Product",
+  productSchema
+);
 
 export default Product;

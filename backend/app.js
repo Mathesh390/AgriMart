@@ -6,9 +6,10 @@ import errorHandler from "./middleware/errorHandler.js";
 const app = express();
 
 app.use(cors());
+
 app.use(express.json());
 
-app.use("/api", ProductRouter);
+app.use("/api/products", ProductRouter);
 
 app.use(errorHandler);
 
