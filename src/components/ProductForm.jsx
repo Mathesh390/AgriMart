@@ -14,6 +14,7 @@ const ProductForm = ({ addProduct }) => {
 
   const submit = (data) => {
     addProduct(data);
+
     reset();
   };
 
@@ -27,6 +28,7 @@ const ProductForm = ({ addProduct }) => {
         placeholder="Product Name"
         className="border p-2 w-full"
       />
+
       <p className="text-red-500">
         {errors.productName?.message}
       </p>
@@ -36,6 +38,7 @@ const ProductForm = ({ addProduct }) => {
         placeholder="Category"
         className="border p-2 w-full"
       />
+
       <p className="text-red-500">
         {errors.category?.message}
       </p>
@@ -46,6 +49,7 @@ const ProductForm = ({ addProduct }) => {
         placeholder="Price"
         className="border p-2 w-full"
       />
+
       <p className="text-red-500">
         {errors.price?.message}
       </p>
@@ -56,9 +60,17 @@ const ProductForm = ({ addProduct }) => {
         placeholder="Quantity"
         className="border p-2 w-full"
       />
+
       <p className="text-red-500">
         {errors.quantity?.message}
       </p>
+
+      <input
+        type="file"
+        accept=".jpg,.jpeg,.png"
+        {...register("image")}
+        className="border p-2 w-full"
+      />
 
       <button
         type="submit"
