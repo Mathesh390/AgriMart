@@ -74,6 +74,19 @@ const Sidebar = () => {
           </NavLink>
         </li>
 
+        <li>
+          <NavLink
+            to="/ai"
+            className={({ isActive }) =>
+              isActive
+                ? "block bg-green-500 text-white p-2 rounded"
+                : "block p-2 hover:bg-gray-300"
+            }
+          >
+            AI Assistant
+          </NavLink>
+        </li>
+
       </ul>
     </div>
   );

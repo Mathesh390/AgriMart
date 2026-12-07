@@ -3,12 +3,14 @@ import Sidebar from "./components/Sidebar";
 import Footer from "./components/Footer";
 
 import DashBoard from "./pages/DashBoard";
+import AISummary from "./pages/AISummary";
 import { LoginPage } from "./pages/LoginPage";
-
+import RegisterPage from "./pages/RegisterPage";
 import Product from "./components/Product";
 import Farmers from "./components/Farmers";
 import Orders from "./components/Orders";
 import Customers from "./components/Customers";
+
 
 import { Routes, Route } from "react-router-dom";
 
@@ -51,9 +53,15 @@ function App() {
             />
 
             <Route
+              path="/ai"
+              element={<AISummary />}
+            />
+
+            <Route
               path="/login"
               element={<LoginPage />}
             />
+            <Route path="/register" element={<RegisterPage/>}/>
 
           </Routes>
 

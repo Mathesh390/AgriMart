@@ -11,7 +11,9 @@ async function startServer() {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`AgriMart backend running on port ${PORT}`);
+      console.log(
+        `AgriMart backend running on port ${PORT}`
+      );
     });
   } catch (error) {
     console.log(error.message);

@@ -24,6 +24,11 @@ const productSchema = new mongoose.Schema({
     required: true,
     min: 1,
   },
+
+  imageUrl: {
+    type: String,
+    required: true,
+  },
 });
 
 const Product = mongoose.model(

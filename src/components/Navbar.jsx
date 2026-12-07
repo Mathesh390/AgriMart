@@ -8,7 +8,6 @@ const Navbar = () => {
       </h1>
 
       <div className="space-x-4">
-
         <NavLink
           to="/"
           className={({ isActive }) =>
@@ -32,6 +31,17 @@ const Navbar = () => {
         </NavLink>
 
         <NavLink
+          to="/ai"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-green-800 px-2 py-1 rounded"
+              : "hover:bg-green-700 px-2 py-1 rounded"
+          }
+        >
+          AI Assistant
+        </NavLink>
+
+        <NavLink
           to="/login"
           className={({ isActive }) =>
             isActive
@@ -40,6 +50,17 @@ const Navbar = () => {
           }
         >
           Login
+        </NavLink>
+
+        <NavLink
+          to="/register"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-green-800 px-2 py-1 rounded"
+              : "hover:bg-green-700 px-2 py-1 rounded"
+          }
+        >
+          Register
         </NavLink>
 
       </div>

@@ -1,13 +1,23 @@
 import mongoose from "mongoose";
 
-const connectDB = async () => {
+async function connectDB() {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/agrimart");
+    await mongoose.connect(
+      process.env.MONGO_URI
+    );
 
-    console.log("MongoDB Connected");
+    console.log(
+      "MONGO DB connected successfully"
+    );
   } catch (error) {
+    console.log(
+      "Database connection failed"
+    );
+
     console.log(error.message);
+
+    process.exit(1);
   }
-};
+}
 
 export default connectDB;
