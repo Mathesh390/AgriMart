@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function RegisterPage() {
@@ -8,6 +9,7 @@ function RegisterPage() {
     password: "",
     role: "customer",
   });
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({
@@ -26,9 +28,10 @@ function RegisterPage() {
       );
 
       alert(response.data.message);
+      navigate("/login");
     } catch (error) {
       console.log(error);
-      alert("Registration Failed");
+      alert(error.response?.data?.message || "Registration Failed");
     }
   };
 
@@ -46,6 +49,7 @@ function RegisterPage() {
           type="text"
           name="name"
           placeholder="Name"
+          required
           className="border p-2 w-full"
           onChange={handleChange}
         />
@@ -54,6 +58,7 @@ function RegisterPage() {
           type="email"
           name="email"
           placeholder="Email"
+          required
           className="border p-2 w-full"
           onChange={handleChange}
         />
@@ -62,12 +67,14 @@ function RegisterPage() {
           type="password"
           name="password"
           placeholder="Password"
+          required
           className="border p-2 w-full"
           onChange={handleChange}
         />
 
         <select
           name="role"
+          value={formData.role}
           className="border p-2 w-full"
           onChange={handleChange}
         >

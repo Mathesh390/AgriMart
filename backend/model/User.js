@@ -20,14 +20,11 @@ const userSchema = new mongoose.Schema({
 
   role: {
     type: String,
-    enum: ["admin", "member"],
-    default: "member",
-},
+    enum: ["admin", "member", "customer", "farmer"],
+    default: "customer",
+  },
 });
 
-const User = mongoose.model(
-  "User",
-  userSchema
-);
+const User = mongoose.model("User", userSchema);
 
 export default User;

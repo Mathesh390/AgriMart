@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../api/api";
 import ProductForm from "./ProductForm";
 import ProductCard from "./ProductCard";
@@ -22,49 +22,54 @@ function Product() {
   };
 
   useEffect(() => {
-    getProducts();
+    let active = true;
+
+    const loadInitialProducts = async () => {
+      try {
+        const response = await api.get("/");
+
+        if (active) {
+          setError("");
+          setProducts(response.data);
+        }
+      } catch (error) {
+        console.log(error);
+
+        if (active) {
+          setError("Unable to load products");
+        }
+      }
+    };
+
+    loadInitialProducts();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const addProduct = async (data) => {
-  try {
-    setError("");
+    try {
+      setError("");
 
-    const formData = new FormData();
+      const formData = new FormData();
 
-    formData.append(
-      "productName",
-      data.productName
-    );
+      formData.append("productName", data.productName);
+      formData.append("category", data.category);
+      formData.append("price", data.price);
+      formData.append("quantity", data.quantity);
+      formData.append("image", data.image[0]);
 
-    formData.append(
-      "category",
-      data.category
-    );
+      await api.post("/", formData);
 
-    formData.append(
-      "price",
-      data.price
-    );
+      getProducts();
+    } catch (error) {
+      console.log(error);
 
-    formData.append(
-      "quantity",
-      data.quantity
-    );
+      setError("Unable to add product");
+    }
+  };
 
-    formData.append(
-      "image",
-      data.image[0]
-    );
-
-    await api.post("/", formData);
-
-    getProducts();
-  } catch (error) {
-    console.log(error);
-
-    setError("Unable to add product");
-  }
-};
   const deleteProduct = async (id) => {
     try {
       await api.delete(`/${id}`);
