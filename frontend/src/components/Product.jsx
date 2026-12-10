@@ -126,8 +126,9 @@ function Product({ user }) {
         return;
       }
 
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
       await axios.post(
-        "http://localhost:5000/api/orders",
+        `${API_URL}/api/orders`,
         {
           productId: product._id,
           quantity: qty,

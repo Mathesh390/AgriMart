@@ -23,6 +23,7 @@ export const allowedOrigins = Array.from(
     [
       "http://localhost:5173",
       "http://localhost:5174",
+      "https://frontend-hazel-five-22.vercel.app",
       "https://pulse-work-ai-omega.vercel.app",
       "https://pulse-work-ai-git-main-mathesh390.vercel.app",
       ...envOrigins,

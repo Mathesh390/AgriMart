@@ -17,7 +17,8 @@ function Orders({ user }) {
   const loadOrders = async () => {
     try {
       setError("");
-      const res = await axios.get("http://localhost:5000/api/orders", {
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await axios.get(`${API_URL}/api/orders`, {
         withCredentials: true,
       });
       setOrders(res.data || []);
@@ -36,8 +37,9 @@ function Orders({ user }) {
   const updateStatus = async (orderId, newStatus) => {
     try {
       setError("");
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
       await axios.put(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `${API_URL}/api/orders/${orderId}/status`,
         { status: newStatus },
         { withCredentials: true }
       );

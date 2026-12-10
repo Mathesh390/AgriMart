@@ -15,8 +15,9 @@ export function LoginPage({ setIsLoggedIn }) {
     setError("");
     setLoading(true);
     try {
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
       await axios.post(
-        "http://localhost:5000/api/users/login",
+        `${API_URL}/api/users/login`,
         { email, password, district },
         { withCredentials: true }
       );

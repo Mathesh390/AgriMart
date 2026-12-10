@@ -10,7 +10,8 @@ function Farmers() {
     const loadFarmers = async () => {
       try {
         setError("");
-        const res = await axios.get("http://localhost:5000/api/users/farmers", {
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+        const res = await axios.get(`${API_URL}/api/users/farmers`, {
           withCredentials: true,
         });
         setFarmers(res.data || []);
