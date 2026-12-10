@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route, Navigate, Link } from "react-router-dom";
+import axios from "axios";
 
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
@@ -56,24 +57,51 @@ function StartGate({ setIsLoggedIn }) {
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/users/profile", {
+          withCredentials: true,
+        });
+        if (res.data) {
+          setUser(res.data);
+          setIsLoggedIn(true);
+        }
+      } catch {
+        setIsLoggedIn(false);
+        setUser(null);
+      }
+    };
+
+    checkAuth();
+  }, [isLoggedIn]);
 
   if (!isLoggedIn) {
-    return <StartGate setIsLoggedIn={setIsLoggedIn} />;
+    return (
+      <Routes>
+        <Route path="/" element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="/login" element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    );
   }
 
   return (
-    <>
-      <Navbar setIsLoggedIn={setIsLoggedIn} />
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Navbar setIsLoggedIn={setIsLoggedIn} user={user} />
 
-      <div className="flex">
-        <Sidebar />
+      <div className="flex flex-1">
+        <Sidebar user={user} />
 
-        <div className="flex-1 p-5 bg-gray-100">
+        <main className="flex-1 p-6 overflow-x-hidden">
           <Routes>
             <Route path="/" element={<DashBoard />} />
-            <Route path="/products" element={<Product />} />
+            <Route path="/products" element={<Product user={user} />} />
             <Route path="/farmers" element={<Farmers />} />
-            <Route path="/orders" element={<Orders />} />
+            <Route path="/orders" element={<Orders user={user} />} />
             <Route path="/customers" element={<Customers />} />
             <Route path="/ai" element={<AISummary />} />
             <Route
@@ -83,11 +111,11 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
-        </div>
+        </main>
       </div>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

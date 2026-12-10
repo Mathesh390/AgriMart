@@ -6,6 +6,8 @@ import {
   registerUser,
   loginUser,
   getProfile,
+  logoutUser,
+  getFarmers,
 } from "../controller/UserController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -22,10 +24,21 @@ router.post(
   loginUser
 );
 
+router.post(
+  "/logout",
+  logoutUser
+);
+
 router.get(
   "/profile",
   authMiddleware,
   getProfile
+);
+
+router.get(
+  "/farmers",
+  authMiddleware,
+  getFarmers
 );
 
 router.post(

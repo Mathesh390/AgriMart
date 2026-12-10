@@ -22,12 +22,22 @@ const productSchema = new mongoose.Schema({
   quantity: {
     type: Number,
     required: true,
-    min: 1,
+    min: 0,
   },
 
   imageUrl: {
     type: String,
-    required: true,
+    default: "",
+  },
+
+  farmerName: {
+    type: String,
+    default: "AgriMart Farmer",
+  },
+
+  farmerLocation: {
+    type: String,
+    default: "Tamil Nadu",
   },
 });
 

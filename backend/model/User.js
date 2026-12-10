@@ -23,6 +23,24 @@ const userSchema = new mongoose.Schema({
     enum: ["admin", "member", "customer", "farmer"],
     default: "customer",
   },
+
+  location: {
+    type: String,
+    default: "",
+    trim: true,
+  },
+
+  district: {
+    type: String,
+    default: "",
+    trim: true,
+  },
+
+  contact: {
+    type: String,
+    default: "",
+    trim: true,
+  },
 });
 
 const User = mongoose.model("User", userSchema);

@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 
 export const registerUser = async (req, res, next) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role, location, district, contact } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -26,6 +26,9 @@ export const registerUser = async (req, res, next) => {
       email,
       password: hashPassword,
       role: role || "customer",
+      location: location || district || "",
+      district: district || location || "",
+      contact: contact || "",
     });
 
     res.status(201).json({
@@ -62,6 +65,11 @@ export const loginUser = async (req, res, next) => {
       });
     }
 
+    if (req.body.district && req.body.district.trim()) {
+      user.district = req.body.district.trim();
+      await user.save();
+    }
+
     const token = jwt.sign(
       {
         id: user._id,
@@ -92,4 +100,25 @@ export const getProfile = async (req, res) => {
   const user = await User.findById(req.user.id).select("-password");
 
   res.json(user);
+};
+
+export const logoutUser = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+  });
+
+  res.status(200).json({
+    message: "Logged out successfully",
+  });
+};
+
+export const getFarmers = async (req, res) => {
+  try {
+    const farmers = await User.find({ role: "farmer" }).select("-password");
+    res.json(farmers);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };

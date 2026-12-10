@@ -1,20 +1,21 @@
-import http from "http";
+import "dotenv/config";
+import dns from "dns";
+import { createServer } from "node:http";
 import { Server } from "socket.io";
-import dotenv from "dotenv";
-import app from "./app.js";
+import app, { allowedOrigins } from "./app.js";
 import connectDB from "./config/db.js";
 import socketAuth from "./middleware/socketAuth.js";
 import { writeAuditLog, writeErrorLog } from "./config/logger.js";
 
-dotenv.config();
+dns.setDefaultResultOrder("ipv4first");
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT ;
 
-const server = http.createServer(app);
+const httpServer = createServer(app);
 
-const io = new Server(server, {
+const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   },
 });
@@ -76,7 +77,7 @@ async function startServer() {
   try {
     await connectDB();
 
-    server.listen(PORT, () => {
+    httpServer.listen(PORT, "0.0.0.0", () => {
       console.log(`AgriMart backend running on port ${PORT}`);
       writeAuditLog("SERVER_STARTED", { port: PORT });
     });
