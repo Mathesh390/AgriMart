@@ -58,6 +58,7 @@ function StartGate({ setIsLoggedIn }) {
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
+  const [authChecking, setAuthChecking] = useState(true);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -73,11 +74,21 @@ function App() {
       } catch {
         setIsLoggedIn(false);
         setUser(null);
+      } finally {
+        setAuthChecking(false);
       }
     };
 
     checkAuth();
   }, [isLoggedIn]);
+
+  if (authChecking) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 text-gray-600 text-sm">
+        Loading AgriMart...
+      </div>
+    );
+  }
 
   if (!isLoggedIn) {
     return (
