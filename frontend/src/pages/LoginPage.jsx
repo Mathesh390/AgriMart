@@ -5,7 +5,6 @@ import axios from "axios";
 export function LoginPage({ setIsLoggedIn }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [district, setDistrict] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -18,7 +17,7 @@ export function LoginPage({ setIsLoggedIn }) {
       const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
       await axios.post(
         `${API_URL}/api/users/login`,
-        { email, password, district },
+        { email, password },
         { withCredentials: true }
       );
       if (setIsLoggedIn) {
@@ -76,19 +75,6 @@ export function LoginPage({ setIsLoggedIn }) {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              District
-            </label>
-            <input
-              type="text"
-              placeholder="e.g. Coimbatore, Madurai"
-              value={district}
-              onChange={(e) => setDistrict(e.target.value)}
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>

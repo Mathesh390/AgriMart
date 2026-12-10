@@ -10,7 +10,7 @@ import roleMiddleware from "../middleware/roleMiddleware.js";
 const router = express.Router();
 
 router.get("/", authMiddleware, getOrders);
-router.post("/", authMiddleware, createOrder);
+router.post("/", authMiddleware, roleMiddleware("customer", "member"), createOrder);
 router.put(
   "/:id/status",
   authMiddleware,

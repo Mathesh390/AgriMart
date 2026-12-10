@@ -35,11 +35,18 @@ const Sidebar = ({ user }) => {
           </NavLink>
         </li>
         {isFarmer && (
-          <li>
-            <NavLink to="/customers" className={linkClass}>
-              Customers
-            </NavLink>
-          </li>
+          <>
+            <li>
+              <NavLink to="/customers" className={linkClass}>
+                Customers
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/farmer-summary" className={linkClass}>
+                Monthly Summary
+              </NavLink>
+            </li>
+          </>
         )}
         <li>
           <NavLink to="/ai" className={linkClass}>

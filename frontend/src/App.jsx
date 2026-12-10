@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 
 import DashBoard from "./pages/DashBoard";
 import AISummary from "./pages/AISummary";
+import FarmerSummary from "./pages/FarmerSummary";
 import { LoginPage } from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import Product from "./components/Product";
@@ -115,6 +116,7 @@ function App() {
             <Route path="/farmers" element={<Farmers />} />
             <Route path="/orders" element={<Orders user={user} />} />
             <Route path="/customers" element={<Customers />} />
+            <Route path="/farmer-summary" element={<FarmerSummary />} />
             <Route path="/ai" element={<AISummary />} />
             <Route
               path="/login"

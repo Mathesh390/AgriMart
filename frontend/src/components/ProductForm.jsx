@@ -73,11 +73,17 @@ const ProductForm = ({
         {errors.productName?.message}
       </p>
 
-      <input
+      <select
         {...register("category")}
-        placeholder="Category"
-        className="border p-2 w-full rounded"
-      />
+        className="border p-2 w-full rounded bg-white"
+      >
+        <option value="">Select Category</option>
+        <option value="Vegetable">Vegetable</option>
+        <option value="Fruit">Fruit</option>
+        <option value="Grain">Grain</option>
+        <option value="Spice">Spice</option>
+        <option value="Organic">Organic</option>
+      </select>
 
       <p className="text-red-500 text-sm">
         {errors.category?.message}
@@ -86,6 +92,8 @@ const ProductForm = ({
       <input
         {...register("price")}
         type="number"
+        min="1"
+        step="1"
         placeholder="Price"
         className="border p-2 w-full rounded"
       />
@@ -97,6 +105,8 @@ const ProductForm = ({
       <input
         {...register("quantity")}
         type="number"
+        min="1"
+        step="1"
         placeholder="Quantity"
         className="border p-2 w-full rounded"
       />

@@ -254,7 +254,7 @@ function Product({ user }) {
               product={product}
               deleteProduct={isFarmer ? deleteProduct : undefined}
               onEdit={isFarmer ? handleEditClick : undefined}
-              onPurchase={purchaseProduct}
+              onPurchase={isFarmer ? undefined : purchaseProduct}
             />
           ))}
         </div>
