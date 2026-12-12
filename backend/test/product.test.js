@@ -2,6 +2,7 @@ import request from "supertest";
 import app from "../app.js";
 import { connectTestDB, clearTestDB, closeTestDB } from "./setup.js";
 import { jest } from "@jest/globals";
+
 jest.setTimeout(30000);
 
 beforeAll(async () => {
@@ -19,21 +20,17 @@ afterAll(async () => {
 async function createAuthenticatedAgent() {
   const agent = request.agent(app);
 
-  await agent
-    .post("/api/users/register")
-    .send({
-      name: "Test Farmer",
-      email: "farmer.product.test@example.com",
-      password: "Password123",
-      role: "farmer",
-    });
+  await agent.post("/api/users/register").send({
+    name: "Test Farmer",
+    email: "farmer.product.test@example.com",
+    password: "Password123",
+    role: "farmer",
+  });
 
-  const loginRes = await agent
-    .post("/api/users/login")
-    .send({
-      email: "farmer.product.test@example.com",
-      password: "Password123",
-    });
+  const loginRes = await agent.post("/api/users/login").send({
+    email: "farmer.product.test@example.com",
+    password: "Password123",
+  });
 
   return { agent, loginRes };
 }
